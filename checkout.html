@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - 90+ DSTORE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">
+    <img src="logo.jpg" alt="90+ Logo">
+    <h1>90+ DSTORE</h1>
+  </div>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="cart.html" class="cart"><i class="fas fa-shopping-cart"></i></a>
+  </div>
+</nav>
+
+<section class="checkout">
+  <h2>Checkout</h2>
+  <form id="checkout-form">
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="tel" name="phone" placeholder="Phone Number" required>
+    <select name="city" required>
+      <option value="" disabled selected>Select your city</option>
+      <option value="Cairo">Cairo</option>
+      <option value="Giza">Giza</option>
+      <option value="Other">Other</option>
+    </select>
+    <input type="text" name="address" placeholder="Address" required>
+    <button type="submit" class="btn">Place Order</button>
+  </form>
+</section>
+
+<script>
+document.getElementById('checkout-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  if(cart.length === 0){
+    alert("Your cart is empty 😔");
+    return;
+  }
+
+  let name = this.name.value;
+  let email = this.email.value;
+  let phone = this.phone.value;
+  let city = this.city.value;
+  let address = this.address.value;
+
+  let total = 0;
+  let message = `🛒 *New Order from 90+ DSTORE*%0A`;
+  message += `👤 Name: ${name}%0A📞 Phone: ${phone}%0A✉️ Email: ${email}%0A🏙 City: ${city}%0A📍 Address: ${address}%0A%0A*Items:*%0A`;
+
+  cart.forEach(item => {
+    let itemTotal = item.price * item.quantity;
+    message += `- ${item.name} x${item.quantity} - ${itemTotal} EGP%0A`;
+    total += itemTotal;
+  });
+
+  message += `%0A*Total:* ${total} EGP`;
+
+  // Replace with your WhatsApp number
+  window.open(`https://wa.me/201018177533?text=${message}`, '_blank');
+
+  localStorage.removeItem('cart'); // clear cart
+  window.location.href = "index.html";
+});
+</script>
+
+</body>
+</html>

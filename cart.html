@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart - 90+ DSTORE</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">
+    <img src="logo.jpg" alt="90+ Logo">
+    <h1>90+ DSTORE</h1>
+  </div>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="cart.html" class="cart"><i class="fas fa-shopping-cart"></i></a>
+  </div>
+</nav>
+
+<section class="cart-page">
+  <h2>Your Cart</h2>
+  <div class="cart-container" id="cart-container"></div>
+  <div class="cart-total" id="cart-total"></div>
+  <button class="btn" id="clear-cart">Clear Cart</button>
+  <a href="checkout.html" class="btn" id="checkout-btn">Proceed to Checkout</a>
+</section>
+
+<script>
+function updateCart() {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const container = document.getElementById("cart-container");
+  const totalDiv = document.getElementById("cart-total");
+  const checkoutBtn = document.getElementById("checkout-btn");
+
+  container.innerHTML = "";
+  if(cart.length === 0){
+    container.innerHTML = "<p>Your cart is empty 😔</p>";
+    totalDiv.textContent = "";
+    checkoutBtn.style.display = "none";
+    document.getElementById("clear-cart").style.display = "none";
+    return;
+  }
+
+  document.getElementById("clear-cart").style.display = "inline-block";
+
+  let total = 0;
+  cart.forEach((item, index) => {
+    total += item.price * item.quantity;
+    const div = document.createElement("div");
+    div.className = "cart-item";
+    div.innerHTML = `
+      <img src="${item.image}" alt="${item.name}">
+      <div class="item-info">
+        <h3>${item.name}</h3>
+        <p>Price: ${item.price} EGP</p>
+        <p>
+          Quantity: 
+          <button class="qty-btn" onclick="changeQty(${index}, -1)">➖</button>
+          ${item.quantity}
+          <button class="qty-btn" onclick="changeQty(${index}, 1)">➕</button>
+        </p>
+        <button class="remove-btn" onclick="removeItem(${index})">❌ Remove</button>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+
+  totalDiv.textContent = "Total: " + total + " EGP";
+  checkoutBtn.style.display = "inline-block";
+}
+
+function changeQty(index, change) {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart[index].quantity += change;
+  if(cart[index].quantity < 1) cart[index].quantity = 1;
+  localStorage.setItem("cart", JSON.stringify(cart));
+  updateCart();
+}
+
+function removeItem(index) {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.splice(index, 1);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  updateCart();
+}
+
+document.getElementById("clear-cart").addEventListener("click", () => {
+  localStorage.removeItem("cart");
+  updateCart();
+});
+
+updateCart();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>90+ DSTORE</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="logo">
+    <img src="logo.jpg" alt="90+ Logo">
+    <h1>90+ DSTORE</h1>
+  </div>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="cart.html" class="cart">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-number" id="cart-count">0</span>
+    </a>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+  <h2>Football Jersey Experts</h2>
+  <p>Your destination for the best football kits</p>
+  <a href="shop.html" class="btn">Shop Now</a>
+</section>
+
+<!-- Best Sellers Section -->
+<section class="products">
+  <h2>Best Sellers</h2>
+  <div class="product-grid">
+    <div class="product-card">
+      <img src="img/Barcelona_Home_kit_2526_-_fan_version-removebg-preview.png" alt="FC Barcelona Jersey">
+      <h3>Barcelona Home kit 25/26</h3>
+      <p>450 EGP</p>
+      <button class="btn" onclick="addToCart('FC Barcelona Jersey',1200,'img/Barcelona_Home_kit_2526_-_fan_version-removebg-preview.png')">Buy Now</button>
+    </div>
+    <div class="product-card">
+      <img src="img/WhatsApp_Image_2026-03-27_at_11.39.36_PM__1_-removebg-preview.png" alt="Real Madrid Jersey">
+      <h3>Real Madrid Home kit 25/26</h3>
+      <p>450 EGP</p>
+      <button class="btn" onclick="addToCart('Real Madrid Jersey',1300,'img/WhatsApp_Image_2026-03-27_at_11.39.36_PM-removebg-preview.png')">Buy Now</button>
+    </div>
+    <div class="product-card">
+      <img src="img/Spain_away_kit_2627_-_fan_version-removebg-preview.png" alt="Spain Jersey">
+      <h3>Spain away kit 26/27</h3>
+      <p>450 EGP</p>
+      <button class="btn" onclick="addToCart('Spain Jersey',1200,'img/Spain_away_kit_2627_-_fan_version-removebg-preview.png')">Buy Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2026 90+ DSTORE. All rights reserved.</p>
+  <div class="social-links">
+    <a href="https://www.instagram.com/p/DVmOMGSCqQ4/?igsh=cWd2bHNiMWN1ODZ6" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+    <a href="https://chat.whatsapp.com/Lsvk8XG1Vu04WDgTP0UR6U?mode=gi_t" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+  </div>
+</footer>
+
+<!-- Cart JS -->
+<script>
+  function updateCartCount() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    document.getElementById("cart-count").innerText = cart.reduce((acc, item) => acc + item.quantity, 0);
+  }
+
+  updateCartCount();
+
+  function addToCart(name, price, image) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let exists = cart.find(item => item.name === name);
+    if(exists) exists.quantity++;
+    else cart.push({name, price, image, quantity:1});
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+    alert("Added to cart ✅");
+  }
+
+  
+</script>
+<!-- Image Zoom Modal -->
+<div id="img-modal" class="modal">
+  <span class="close-modal">&times;</span>
+  <img class="modal-content" id="zoomed-img" src="">
+</div>
+</body>
+</html>

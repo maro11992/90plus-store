@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - 90+ DSTORE</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="logo">
+    <img src="logo.jpg" alt="90+ Logo">
+    <h1>90+ DSTORE</h1>
+  </div>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="cart.html" class="cart">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-number" id="cart-count">0</span>
+    </a>
+  </div>
+</nav>
+
+<section class="contact">
+  <h2>Contact Us</h2>
+  <div class="contact-info">
+    <p>Email: <a href="mailto:ninetystore8@gmail.com">ninetystore8@gmail.com</a></p>
+    <p>Phone : <a href="tel:01018177533">01018177533</a></p>
+    
+  </div>
+  <form class="contact-form">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea placeholder="Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+document.getElementById("cart-count").innerText = cart.length;
+
+document.querySelector(".contact-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  alert("Message Sent ✅");
+  this.reset();
+});
+</script>
+</body>
+</html>

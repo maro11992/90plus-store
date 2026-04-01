@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About - 90+ DSTORE</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="logo">
+    <img src="logo.jpg" alt="90+ Logo">
+    <h1>90+ DSTORE</h1>
+  </div>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="cart.html" class="cart">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-number" id="cart-count">0</span>
+    </a>
+  </div>
+</nav>
+
+<section class="about">
+  <h2>About 90+ DSTORE</h2>
+  <p>Welcome to 90+ DSTORE, your premier destination for authentic football jerseys from all around the world. We provide the latest kits for your favorite clubs and national teams.</p>
+  <p>Our mission is to deliver high-quality football apparel with fast delivery and excellent customer service.</p>
+</section>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+document.getElementById("cart-count").innerText = cart.length;
+</script>
+</body>
+</html>
